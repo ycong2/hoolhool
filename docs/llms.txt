@@ -1,0 +1,17 @@
+# 훌훌 (Hoolhool, せいせい)
+
+> 말 못 한 마음을 글·말·낙서로 쏟고, 구기고 태워서 버리는 안드로이드 앱 훌훌. 쏟은 내용은 어디에도 저장하지 않습니다. 가입도 광고도 없습니다.
+
+- 종류: 안드로이드 앱 (무료, 광고 없음, 가입 없음)
+- 언어: 한국어, 영어, 일본어
+- 상태: 구글 플레이 출시 준비 중 (2026-12-08 기준)
+- 만든 사람: nyaaon (nyaaon2e@gmail.com)
+
+## 페이지
+
+- [훌훌 - 쏟고 버리는 3분, 마음 쓰레기통 앱](https://ycong2.github.io/hoolhool/)
+- [Hoolhool - Pour it out, throw it away](https://ycong2.github.io/hoolhool/en/)
+- [せいせい - はきだして捨てる3分、こころのゴミ箱アプリ](https://ycong2.github.io/hoolhool/ja/)
+- [훌훌 개인정보처리방침](https://ycong2.github.io/hoolhool/privacy/)
+- [Hoolhool Privacy Policy](https://ycong2.github.io/hoolhool/en/privacy/)
+- [せいせい プライバシーポリシー](https://ycong2.github.io/hoolhool/ja/privacy/)

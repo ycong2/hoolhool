@@ -1,0 +1,109 @@
+/* 훌훌 소개 사이트. 앱과 같은 연보라 점토 느낌. 글꼴: Jua, Gowun Dodum (둘 다 OFL, fonts/ 에 라이선스 파일) */
+@font-face { font-family: 'Jua'; src: url('fonts/Jua.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Gowun Dodum'; src: url('fonts/GowunDodum.woff2') format('woff2'); font-display: swap; }
+
+:root {
+  --bg: #f3eeff;
+  --bg-deep: #e6dcff;
+  --card: #ffffff;
+  --ink: #2b1f4f;
+  --soft: #554a85;
+  --violet: #5237e0;
+  --clay: #b4472a;
+  --frame: #fff6e8;
+  --line: rgba(82, 55, 224, 0.16);
+  --display: 'Jua', 'Zen Maru Gothic', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --body: 'Gowun Dodum', 'Zen Maru Gothic', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Hiragino Sans', sans-serif;
+}
+:root:lang(ja) { --display: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Hiragino Sans', sans-serif; --body: 'Zen Maru Gothic', 'Hiragino Sans', 'Yu Gothic', sans-serif; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: linear-gradient(var(--bg), var(--bg-deep)) fixed; color: var(--ink); font-family: var(--body); font-size: 1.0625rem; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
+:lang(ja) body, body:lang(ja) { word-break: normal; line-break: strict; }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--violet); text-underline-offset: 0.2em; }
+a:focus-visible, summary:focus-visible, .shots:focus-visible { outline: 3px solid var(--violet); outline-offset: 3px; border-radius: 0.4rem; }
+.wrap { width: min(100% - 2rem, 62rem); margin-inline: auto; }
+.skip { position: absolute; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--card); padding: 0.5rem 1rem; border-radius: 0.6rem; z-index: 5; }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.25; margin: 0; }
+:lang(ja) h1, :lang(ja) h2, :lang(ja) h3 { font-weight: 700; }
+h1 { font-size: clamp(2.1rem, 7vw, 3.6rem); letter-spacing: -0.01em; text-wrap: balance; }
+h2 { font-size: clamp(1.6rem, 4.6vw, 2.3rem); margin-bottom: 1rem; text-wrap: balance; }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 1rem; max-width: 38rem; }
+.lead { font-size: 1.2rem; color: var(--soft); }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.1rem; flex-wrap: wrap; }
+.brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--display); font-size: 1.5rem; color: var(--violet); text-decoration: none; }
+:lang(ja) .brand { font-weight: 700; }
+.brand img { border-radius: 0.8rem; }
+.langs { display: flex; gap: 0.3rem; }
+.langs a { padding: 0.45rem 0.8rem; border-radius: 999px; text-decoration: none; color: var(--soft); font-size: 0.95rem; min-height: 2.75rem; display: inline-flex; align-items: center; }
+.langs a[aria-current] { background: var(--card); color: var(--ink); box-shadow: 0 0.2rem 0.6rem rgba(60, 40, 140, 0.12); }
+
+.hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: clamp(1.5rem, 5vw, 4rem); align-items: center; padding-block: clamp(1.5rem, 6vw, 4.5rem); }
+.status { color: var(--clay); font-family: var(--display); font-size: 1.1rem; }
+:lang(ja) .status { font-weight: 700; }
+.jump { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+.jump a { padding: 0.7rem 1.2rem; border-radius: 999px; background: var(--card); text-decoration: none; color: var(--ink); box-shadow: 0 0.3rem 0.8rem rgba(60, 40, 140, 0.12), inset 0 -0.2rem 0 rgba(82, 55, 224, 0.1); }
+.jump a:first-child { background: linear-gradient(#7359ff, #5237e0); color: #fff; }
+/* 창틀: 이 페이지에서 하나뿐인 큰 장식. 앱 첫 화면의 창가 훌이를 그대로 옮긴 것 */
+.window { margin: 0; padding: clamp(0.7rem, 2vw, 1.1rem); background: var(--frame); border-radius: 46% 46% 1.6rem 1.6rem / 34% 34% 1.6rem 1.6rem; box-shadow: 0 1.6rem 3rem rgba(60, 40, 140, 0.22), inset 0 0.25rem 0 #fff, inset 0 -0.5rem 0 rgba(200, 160, 110, 0.22); rotate: 1.5deg; }
+.window img { width: 100%; border-radius: 45% 45% 1rem 1rem / 32% 32% 1rem 1rem; }
+
+section { padding-block: clamp(2rem, 6vw, 4rem); }
+.steps { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; counter-reset: step; }
+.steps li { counter-increment: step; background: var(--card); border-radius: 1.6rem; padding: 1.4rem; box-shadow: 0 0.6rem 1.4rem rgba(60, 40, 140, 0.1); }
+.steps li::before { content: counter(step); display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffb59c, #f08a6c); color: #4a1a0a; font-family: var(--display); font-size: 1.3rem; margin-bottom: 0.8rem; box-shadow: inset 0 -0.2rem 0 rgba(120, 40, 10, 0.18); }
+.steps h3 { margin-bottom: 0.4rem; }
+.steps p { margin: 0; color: var(--soft); }
+
+.shotsec { padding-inline: 0; }
+.shots { list-style: none; margin: 1.5rem 0 0; padding: 0.5rem max(1rem, calc((100vw - 62rem) / 2)) 2rem; display: flex; gap: 1.2rem; overflow-x: auto; scroll-snap-type: x proximity; }
+.shots li { flex: 0 0 min(62vw, 15rem); scroll-snap-align: center; }
+.shots img { border-radius: 1.8rem; border: 0.4rem solid #fff; box-shadow: 0 1rem 2rem rgba(60, 40, 140, 0.18); }
+
+.ledger { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+.ledger > div { border-radius: 1.6rem; padding: 1.4rem; }
+.ledger ul { margin: 0.8rem 0 0; padding-left: 1.2rem; }
+.ledger li { margin-bottom: 0.3rem; }
+.gone { border: 2px dashed rgba(43, 31, 79, 0.35); color: var(--soft); }
+.gone li { text-decoration: line-through; text-decoration-color: rgba(43, 31, 79, 0.45); }
+.stay { background: var(--card); box-shadow: 0 0.6rem 1.4rem rgba(60, 40, 140, 0.1); }
+
+.rest { display: grid; grid-template-columns: 12rem 1fr; gap: 2rem; align-items: center; }
+.rest img { border-radius: 2rem; border: 0.4rem solid #fff; box-shadow: 0 0.8rem 1.6rem rgba(60, 40, 140, 0.16); }
+
+.faq details { background: var(--card); border-radius: 1.2rem; margin-bottom: 0.7rem; box-shadow: 0 0.3rem 0.8rem rgba(60, 40, 140, 0.08); }
+.faq summary { cursor: pointer; padding: 1rem 1.2rem; font-family: var(--display); font-size: 1.15rem; min-height: 2.75rem; }
+:lang(ja) .faq summary { font-weight: 700; }
+.faq p { padding: 0 1.2rem 1.1rem; margin: 0; color: var(--soft); }
+
+.foot { margin-top: 2rem; padding-block: 2.5rem; background: #2b1f4f; color: #ece6ff; }
+.foot a { color: #d9ceff; }
+.foot dl { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; margin: 1rem 0; }
+.foot dt { font-size: 0.9rem; color: #c3b8ee; }
+.foot dd { margin: 0; }
+.foot .care { font-family: var(--display); font-size: 1.1rem; }
+.foot .small { font-size: 0.9rem; color: #c3b8ee; margin: 0; }
+
+.policy { padding-block: 1.5rem 3rem; }
+.policy h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); }
+.policy .date { color: var(--soft); margin-top: 0.5rem; }
+.policy section { padding-block: 1.1rem 0; }
+.policy h2 { font-size: 1.35rem; margin-bottom: 0.5rem; }
+.policy ul { margin: 0 0 0.5rem; padding-left: 1.2rem; max-width: 40rem; }
+.policy li { margin-bottom: 0.4rem; }
+
+@media (max-width: 46rem) {
+  .hero { grid-template-columns: 1fr; }
+  .window { width: min(78%, 20rem); margin-inline: auto; order: -1; }
+  .steps, .ledger { grid-template-columns: 1fr; }
+  .rest { grid-template-columns: 1fr; }
+  .rest img { width: 9rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+:lang(ja) :is(h1, h2, h3, .lead, .status) { word-break: auto-phrase; }
